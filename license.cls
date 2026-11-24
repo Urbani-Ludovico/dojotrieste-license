@@ -15,7 +15,7 @@
 
 \DeclareStringOption{Age}
 \DeclareStringOption[10pt]{FontSize}
-\DeclareStringOption[12cm]{PaperWidth}
+\DeclareStringOption[11.5cm]{PaperWidth}
 \DeclareStringOption[16cm]{PaperHeight}
 \DeclareStringOption[default]{Style}
 
@@ -89,7 +89,7 @@
 \RequirePackage{xcolor}
 
 \definecolor{main}{RGB}{0, 40, 110}
-\definecolor{orange}{RGB}{255, 128, 0}
+\definecolor{orange}{RGB}{255, 140, 0}
 \definecolor{blue}{RGB}{0, 70, 170}
 
 \color{main}
@@ -179,14 +179,14 @@
         }
         \vspace*{0.5cm}
         \ifthenelse{\equal{\option@Style}{white}}{\includegraphics[height = 3cm]{logo.pdf}}{\includegraphics[height = 3cm]{logo-white.pdf}} \\[0.5cm]
-        \textbf{\ifthenelse{\equal{\option@Style}{white}}{\color{black}}{}\Large A.S.D. DOJO Trieste}
+        \textbf{\ifthenelse{\equal{\option@Style}{white}}{\color{black}}{}\LARGE A.S.D. DOJO Trieste}
         \vfill
-        \textbf{\large Libretto personale del} \\[0.5cm]
-        \textbf{\Huge SOCIO}
+        \textbf{\Large Libretto personale del} \\[0.5cm]
+        \textbf{\fontsize{30pt}{40pt}\selectfont SOCIO}
         \ifx\option@Age\@empty
         \else
             \\[0.5cm]
-            \textbf{\option@Age}
+            \textbf{\large \option@Age}
         \fi
         \vfill\vfill
         \ifthenelse{\equal{\option@Style}{white}}{\includegraphics[height = 1cm]{fijlkam}}{\includegraphics[height = 1cm]{fijlkam-white.pdf}} \\
@@ -212,24 +212,22 @@
 
 
 \AtEndDocument{
-    \backmatter
     \tableofcontents
     \vfill
     \begin{center}
         \footnotesize
-        Il presente libretto ha validità decennale dalla data di rilazio e deve essere conservato con cura dal socio. \\
-        In caso di smarrimento o spazio insufficiente, il socio è tenuto a richiederne un altro.
+        Il presente libretto ha validità decennale dalla data di rilascio e deve essere conservato con cura dal socio. \\
+        In caso di smarrimento o spazio insufficiente, il socio è tenuto a richiedere una nuova copia.
     \end{center}
-    \pagestyle{empty}
     \thispagestyle{empty}
-    
+
     \newpage \hbox{}
-    \ifodd\c@page
-        \newpage \hbox{}
-    \else\fi
+    \thispagestyle{empty}
+    \newpage \hbox{}
     \ifthenelse{\equal{\option@Style}{white}}{}{
         \newpagecolor{blue}
     }
+    \thispagestyle{empty}
 }
 
 
