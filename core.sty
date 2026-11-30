@@ -1,26 +1,64 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{core}[2026/12/01 Core package]
+\ProvidesPackage{core}[2026/12/01 Dojo Trieste shared settings]
+
+% Shared by licensecontent.cls and licensecover.cls: fonts, paragraphs,
+% colors and graphics. Load it after \LoadClass.
 
 
-\newcommand{\PageSetting}{
-    \RequirePackage[utf8]{inputenc}
+%========================================%
+% FONTS                                  %
+%========================================%
+
+% XeLaTeX / LuaLaTeX: TeX Gyre Heros (Helvetica clone with full Unicode,
+% e.g. macrons like ō). pdfLaTeX: classic helvet as fallback.
+\RequirePackage{iftex}
+\iftutex
+    \RequirePackage{fontspec}
+    \setsansfont{TeX Gyre Heros}
+\else
     \RequirePackage[T1]{fontenc}
-
     \RequirePackage{helvet}
-    \renewcommand{\familydefault}{\sfdefault}
+\fi
+\renewcommand{\familydefault}{\sfdefault}
 
-    \RequirePackage[
-        skip = 0pt,
-        indent = 0pt
-    ]{parskip}
-}
+% Letter spacing for titles in capitals (no effect with pdfLaTeX)
+\iftutex
+    \newcommand{\Spaced}{\addfontfeatures{LetterSpace=4}}
+\else
+    \newcommand{\Spaced}{}
+\fi
 
-\newcommand{\Colors}{
-    \RequirePackage{xcolor}
 
-    \definecolor{main}{RGB}{0, 40, 110}
-    \definecolor{orange}{RGB}{255, 140, 0}
-    \definecolor{blue}{RGB}{0, 70, 170}
+%========================================%
+% PARAGRAPHS                             %
+%========================================%
 
-    \color{main}
-}
+\RequirePackage[
+    skip = 0pt,
+    indent = 0pt
+]{parskip}
+
+
+%========================================%
+% COLORS                                 %
+%========================================%
+
+\RequirePackage{xcolor}
+
+\definecolor{main}{RGB}{0, 40, 110}     % dark blue: text, lines, bands
+\definecolor{orange}{RGB}{255, 140, 0}  % accent
+\definecolor{blue}{RGB}{0, 70, 170}     % cover background
+
+\color{main}
+
+
+%========================================%
+% GRAPHICS                               %
+%========================================%
+
+\RequirePackage{graphicx}
+\graphicspath{{images/}}
+
+\RequirePackage{tikz}
+\RequirePackage{tikzpagenodes}
+\usetikzlibrary{calc}

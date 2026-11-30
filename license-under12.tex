@@ -1,52 +1,15 @@
 \documentclass{licensecontent}
 
+% Every element starts on a new page and adds itself to the index.
+% NOTE pages are added automatically to reach a multiple of 4 pages.
 
 \begin{document}
-    %
-    % Memberships
-    %
-    \newpage
-    \addcontentsline{toc}{chapter}{ASSOCIAZIONI}
-    \memberships{0}
-
-    %
-    % Athlete Log
-    %
-    \newpage
-    \addcontentsline{toc}{chapter}{STORICO ATLETA}
-    \athlete{0}
-
-    %
-    % Belts
-    %
-    \newpage
-    \addcontentsline{toc}{chapter}{GRADUAZIONI}
-    \belts{}
-
-    %
-    % Criterium
-    %
-    \newpage
-    \addcontentsline{toc}{chapter}{CRITERIUM}
-    \criterium{0}\\
-    \criterium{5}\\
-    \criterium{10}\\
-    \criterium{15}\\
-    \criterium{20}
-
-    %
-    % Competitions
-    %
-    \newpage
-    \addcontentsline{toc}{chapter}{GARE}
-    \competitions{0}
-    \competitions{10}
-
-    %
-    % Activity
-    %
-    \newpage
-    \addcontentsline{toc}{chapter}{ATTIVITÀ}
-    \activity{0}
-    \activity{10}
+    \memberships
+    \athlete
+    \belts
+    \criterium[5]
+    \competitions[2]
+    \training[2]
+    \activity
+    \moralcode
 \end{document}
