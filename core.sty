@@ -1,0 +1,26 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{core}[2026/12/01 Core package]
+
+
+\newcommand{\PageSetting}{
+    \RequirePackage[utf8]{inputenc}
+    \RequirePackage[T1]{fontenc}
+
+    \RequirePackage{helvet}
+    \renewcommand{\familydefault}{\sfdefault}
+
+    \RequirePackage[
+        skip = 0pt,
+        indent = 0pt
+    ]{parskip}
+}
+
+\newcommand{\Colors}{
+    \RequirePackage{xcolor}
+
+    \definecolor{main}{RGB}{0, 40, 110}
+    \definecolor{orange}{RGB}{255, 140, 0}
+    \definecolor{blue}{RGB}{0, 70, 170}
+
+    \color{main}
+}
