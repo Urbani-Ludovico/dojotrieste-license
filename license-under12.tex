@@ -1,14 +1,7 @@
-\documentclass[
-    Age = {Under~12}
-]{license}
+\documentclass{licensecontent}
 
 
 \begin{document}
-    %
-    % Person data
-    %
-    \PersonData{}
-
     %
     % Memberships
     %
@@ -34,23 +27,6 @@
     % Criterium
     %
     \newpage
-    \newcommand{\criterium}[1]{%
-        \begin{logtable}{
-            colspec = {c X[c] X[c] c X[c]},
-            column{1} = {
-                leftsep = 1.5mm,
-                rightsep = 1.5mm
-            },
-            row{3-Z} = {
-                ht = \StretchNRows{5}
-            },
-            cell{1}{1} = {c=5}{c},
-            cell{3-Z}{1} = {cmd=\RowNumber{#1}}
-        }
-            CRITERIUM \\
-            N. & DATA & TAPPA & RES & LOGO\@. \\ \\ \\ \\ \\ \\
-        \end{logtable}%
-    }
     \addcontentsline{toc}{chapter}{CRITERIUM}
     \criterium{0}\\
     \criterium{5}\\
@@ -63,8 +39,8 @@
     %
     \newpage
     \addcontentsline{toc}{chapter}{GARE}
-    \competitions{0}{}
-    \competitions{10}{}
+    \competitions{0}
+    \competitions{10}
 
     %
     % Activity
