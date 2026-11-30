@@ -15,8 +15,6 @@
 
 \DeclareStringOption{Age}
 \DeclareStringOption[10pt]{FontSize}
-\DeclareStringOption[11.5cm]{PaperWidth}
-\DeclareStringOption[16cm]{PaperHeight}
 \DeclareStringOption[default]{Style}
 
 \ProcessKeyvalOptions*
@@ -40,8 +38,7 @@
 % Paper size and margins
 \RequirePackage{geometry}
 \geometry{
-    paperwidth = \option@PaperWidth,
-    paperheight = \option@PaperHeight,
+    a6paper,
     hmargin = 0.75cm,
     vmargin = 1cm,
     footskip = 0.5cm
