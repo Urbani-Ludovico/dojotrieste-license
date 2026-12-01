@@ -20,6 +20,9 @@
 
 \LoadClass[twoside]{book}
 
+% Pages are filled by tables and frames, not by stretching the text
+\raggedbottom
+
 \RequirePackage[
     a6paper,
     margin = 0.5cm,
